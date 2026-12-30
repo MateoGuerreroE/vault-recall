@@ -1,0 +1,38 @@
+{
+  "name": "memory-mcp",
+  "version": "0.1.0",
+  "description": "Local-first MCP memory server: pg+pgvector store behind a swappable transport",
+  "type": "module",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json && cp src/db/schema.sql dist/db/schema.sql",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "model:download": "tsx src/scripts/downloadModel.ts",
+    "vault:status": "tsx src/scripts/vaultStatus.ts",
+    "vault:sync": "tsx src/scripts/syncVault.ts",
+    "mcp:register": "tsx src/scripts/registerMcp.ts",
+    "commands:register": "tsx src/scripts/registerCommands.ts",
+    "setup": "pnpm install && pnpm db:up && pnpm model:download && pnpm build && pnpm mcp:register && pnpm commands:register"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0",
+    "@modelcontextprotocol/sdk": "^1.16.0",
+    "pg": "^8.13.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
